@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherLog — Station Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">&#9680;</span>
+      <span class="brand-name">WEATHERLOG</span>
+    </div>
+    <form id="search-form" class="search">
+      <input type="text" id="city-input" placeholder="Type a city…" autocomplete="off" aria-label="City name" />
+      <button type="submit">GO</button>
+    </form>
+  </header>
+
+  <main class="stage">
+    <section id="report" class="report-card" aria-live="polite">
+      <div class="report-top">
+        <span class="report-label">STATION REPORT</span>
+        <span id="report-time" class="report-time">—</span>
+      </div>
+
+      <h1 id="location" class="location">Search a city to begin</h1>
+
+      <div class="primary-row">
+        <div id="icon" class="icon-stage" data-icon="clear">
+          <svg class="icon icon-clear" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="18" class="sun-core" />
+            <g class="sun-rays">
+              <line x1="50" y1="8" x2="50" y2="20" />
+              <line x1="50" y1="80" x2="50" y2="92" />
+              <line x1="8" y1="50" x2="20" y2="50" />
+              <line x1="80" y1="50" x2="92" y2="50" />
+              <line x1="21" y1="21" x2="29" y2="29" />
+              <line x1="71" y1="71" x2="79" y2="79" />
+              <line x1="21" y1="79" x2="29" y2="71" />
+              <line x1="71" y1="29" x2="79" y2="21" />
+            </g>
+          </svg>
+
+          <svg class="icon icon-partly-cloudy" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="36" cy="40" r="13" class="sun-core small" />
+            <g class="cloud-drift">
+              <ellipse cx="55" cy="62" rx="26" ry="14" class="cloud-body" />
+              <ellipse cx="38" cy="58" rx="16" ry="11" class="cloud-body" />
+            </g>
+          </svg>
+
+          <svg class="icon icon-cloudy" viewBox="0 0 100 100" aria-hidden="true">
+            <g class="cloud-drift">
+              <ellipse cx="50" cy="55" rx="30" ry="16" class="cloud-body" />
+              <ellipse cx="32" cy="50" rx="18" ry="13" class="cloud-body" />
+              <ellipse cx="68" cy="50" rx="18" ry="13" class="cloud-body" />
+            </g>
+          </svg>
+
+          <svg class="icon icon-rain" viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="42" rx="28" ry="15" class="cloud-body" />
+            <g class="rain-drops">
+              <line x1="35" y1="62" x2="30" y2="78" />
+              <line x1="50" y1="62" x2="45" y2="78" />
+              <line x1="65" y1="62" x2="60" y2="78" />
+            </g>
+          </svg>
+
+          <svg class="icon icon-snow" viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="40" rx="26" ry="14" class="cloud-body" />
+            <g class="snow-flakes">
+              <circle cx="35" cy="65" r="2.5" />
+              <circle cx="50" cy="72" r="2.5" />
+              <circle cx="65" cy="65" r="2.5" />
+            </g>
+          </svg>
+
+          <svg class="icon icon-fog" viewBox="0 0 100 100" aria-hidden="true">
+            <g class="fog-lines">
+              <line x1="20" y1="40" x2="80" y2="40" />
+              <line x1="15" y1="55" x2="85" y2="55" />
+              <line x1="20" y1="70" x2="80" y2="70" />
+            </g>
+          </svg>
+
+          <svg class="icon icon-storm" viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="38" rx="26" ry="14" class="cloud-body" />
+            <polygon class="bolt" points="52,55 40,75 50,75 44,92 64,65 53,65" />
+          </svg>
+        </div>
+
+        <div class="temp-block">
+          <span id="temperature" class="temperature">—</span>
+          <span id="condition" class="condition">Awaiting input</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <dl class="data-grid">
+        <div class="data-cell">
+          <dt>WIND</dt>
+          <dd id="wind">—</dd>
+        </div>
+        <div class="data-cell">
+          <dt>HUMIDITY</dt>
+          <dd id="humidity">—</dd>
+        </div>
+        <div class="data-cell">
+          <dt>PRESSURE</dt>
+          <dd id="pressure">—</dd>
+        </div>
+        <div class="data-cell">
+          <dt>FEELS LIKE</dt>
+          <dd id="feels-like">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <p id="error-message" class="error-message" role="alert"></p>
+  </main>
+
+  <footer class="footer">
+    <span>Live data via Open-Meteo</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
